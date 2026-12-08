@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<link rel="icon" type="image/svg+xml" href="szl/logos/szl_favicon.svg">
+<meta name="description" content="SZL Forge Lab — a provenance-first evidence console. Every packaged artifact is re-hashed and every receipt re-verified in your browser.">
+<title>SZL Forge Lab — evidence kernel</title>
+<link rel="stylesheet" href="szl/szl-design-system.css">
+<link rel="stylesheet" href="szl/szl-console.css">
+<style>
+/* SZL Forge Lab on SZL KANCHAY v1.3.0 (founder direction), dark operator surface.
+   Every color, face, size, space and radius is a token from szl/szl-design-system.css or szl/szl-console.css.
+   The single coral moment is the hero node. */
+b,strong{font-weight:var(--weight-semibold);color:var(--text)}
+code{overflow-wrap:anywhere}
+.skip-link{display:inline-flex;align-items:center;min-block-size:var(--target-size-coarse)}
+
+.nav{padding-inline:max(var(--space-6),calc((100% - var(--container)) / 2 + var(--space-6)))}
+.nav__brand{min-block-size:var(--target-size-coarse)}
+.nav__links{gap:var(--space-1);margin-right:calc(-1 * var(--space-3))}
+.nav__link{display:inline-flex;align-items:center;min-block-size:var(--target-size-coarse);padding-inline:var(--space-3);border-radius:var(--radius-md)}
+.nav__link:hover{background:color-mix(in srgb,var(--text) 7%,transparent)}
+@media (max-width:767px){
+.nav{position:static;flex-wrap:wrap;gap:0 var(--space-4);height:auto;padding-block:var(--space-2)}
+.nav__links{flex-wrap:wrap;margin:0 0 0 calc(-1 * var(--space-3))}
+}
+@media (min-width:768px){html{scroll-padding-top:calc(64px + var(--space-4))}}
+
+.hero{padding-block:clamp(3.5rem,9vw,7rem) clamp(2rem,5vw,3.5rem)}
+.hero__title span{color:var(--text-sub)}
+.hero__sub{margin-bottom:0}
+@media (max-width:640px){.hero__node{top:var(--space-6)}}
+
+.page{padding-bottom:var(--space-16)}
+.page>section{margin-block:var(--space-12)}
+.page>section:first-child{margin-top:var(--space-6)}
+h2{font-size:clamp(var(--text-xl),3vw,var(--text-2xl));text-wrap:balance}
+.eyebrow{margin:0 0 var(--space-2)}
+
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));gap:var(--space-3);margin:0 0 var(--space-5)}
+@media (min-width:768px){#metrics{grid-template-columns:repeat(3,minmax(0,1fr))}#portfolio-metrics{grid-template-columns:repeat(auto-fit,minmax(10rem,1fr))}}
+.stats>div{display:grid;gap:var(--space-1);align-content:start;min-width:0;padding:var(--space-4);background:var(--surface);border:var(--border-hairline) solid var(--border);border-radius:var(--radius-md)}
+.stats strong{font-family:var(--font-mono);font-size:var(--text-xl);font-weight:var(--weight-semibold);line-height:var(--leading-snug);font-variant-numeric:tabular-nums lining-nums;color:var(--text);overflow-wrap:anywhere}
+.stats span{font-size:var(--text-xs);font-weight:var(--weight-semibold);letter-spacing:var(--tracking-caps);text-transform:uppercase;color:var(--text-sub)}
+
+.note{max-width:none;margin:var(--space-3) 0;padding:var(--space-4) var(--space-5);background:var(--surface-alt);border:var(--border-hairline) solid var(--border);border-radius:var(--radius-md);color:var(--text-sub);text-wrap:pretty}
+.note a,footer a,.fw a{text-decoration:underline}
+
+.panel{padding:var(--space-4);background:var(--surface);border:var(--border-hairline) solid var(--border);border-radius:var(--radius-lg)}
+@media (min-width:768px){.panel{padding:var(--space-5)}}
+.stack-top{margin-top:var(--space-3)}
+.panel-lede{max-width:none;margin:0 0 var(--space-3)}
+.panel-note{max-width:none;margin:var(--space-3) 0 0;font-size:var(--text-sm)}
+.scroll{overflow-x:auto}
+.table{font-variant-numeric:tabular-nums lining-nums}
+.table th,.table td{padding:var(--space-2) var(--space-3);vertical-align:top}
+.table td{color:var(--text-sub)}
+.table td a{display:inline-flex;align-items:center;min-block-size:var(--target-size-coarse)}
+.table code{color:var(--text)}
+pre.code{max-height:420px;overflow:auto}
+
+.st{display:inline-flex;align-items:center;gap:var(--space-2);padding:.2rem .55rem;font-family:var(--font-mono);font-size:var(--text-xs);font-weight:var(--weight-semibold);line-height:1.4;letter-spacing:.04em;text-transform:uppercase;font-variant-numeric:tabular-nums lining-nums;color:var(--text-sub);background:var(--surface-alt);border:var(--border-hairline) solid var(--border);border-radius:var(--radius-sm)}
+.st::before{content:"";flex:0 0 auto;width:.5rem;height:.5rem;border-radius:var(--radius-full);background:currentColor}
+.st.pass{color:var(--ink-good)}
+.st.fail{color:var(--ink-bad)}
+.st.warn{color:var(--ink-warn)}
+.st.wait{color:var(--text-sub)}
+
+.vband{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:var(--space-3)}
+.vcheck{min-width:0;padding:var(--space-4);background:var(--surface);border:var(--border-hairline) solid var(--border);border-radius:var(--radius-md);font-size:var(--text-sm);color:var(--text-sub)}
+
+.portfolio{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:var(--space-4)}
+.asset{min-width:0;padding:var(--space-5);background:var(--surface);border:var(--border-hairline) solid var(--border);border-radius:var(--radius-lg);box-shadow:var(--shadow-sm);transition:border-color var(--duration-base) var(--ease-standard),box-shadow var(--duration-base) var(--ease-standard)}
+.asset:hover{border-color:var(--border-subtle);box-shadow:var(--shadow-md)}
+.asset h3{margin:var(--space-2) 0 0;font-size:var(--text-lg);overflow-wrap:anywhere}
+.asset h3 a{display:inline-flex;align-items:center;min-block-size:var(--target-size-coarse);color:var(--text);text-decoration:underline;text-decoration-color:var(--border)}
+.asset h3 a:hover{color:var(--link-hover);text-decoration-color:currentColor}
+.asset p{margin:var(--space-1) 0;font-size:var(--text-sm)}
+.asset p b{font-family:var(--font-mono);font-size:var(--text-xs);letter-spacing:.04em;overflow-wrap:anywhere}
+.badge{text-transform:uppercase;letter-spacing:var(--tracking-caps)}
+.badge.model{color:var(--text);border-color:var(--text-ghost)}
+
+.toolbar{margin-block-end:0}
+.toolbar .input,.toolbar .select{min-block-size:var(--target-size-coarse);font-size:var(--text-base)}
+.toolbar .input{flex:1 1 16rem;inline-size:auto;min-inline-size:0}
+.toolbar .select{flex:0 1 auto;inline-size:auto;max-inline-size:100%}
+
+footer{max-width:var(--container);margin:0 auto;padding:var(--space-6);border-top:var(--border-hairline) solid var(--hairline);font-size:var(--text-sm)}
+footer p{color:var(--text-ghost)}
+footer b{color:var(--text-sub)}
+footer .links a{display:inline-flex;align-items:center;min-block-size:var(--target-size-coarse)}
+
+.fw{padding:var(--space-4) var(--space-6);background:var(--bg-deep);border-top:var(--border-hairline) solid var(--hairline);font-family:var(--font-mono);font-size:var(--text-xs);line-height:1.7;color:var(--text-sub)}
+.fw-inner{max-width:calc(var(--container) - 2 * var(--space-6));margin:0 auto}
+.fw-tag{letter-spacing:var(--tracking-caps);color:var(--text)}
+.fw .btn{min-block-size:var(--target-size-coarse);margin:var(--space-1) 0 var(--space-1) var(--space-2)}
+.fw-out{color:var(--text);word-break:break-all}
+.fw-row{margin-top:var(--space-2)}
+.fw code{padding:1px var(--space-2);background:var(--surface-alt);border:var(--border-hairline) solid var(--border);border-radius:var(--radius-sm);color:var(--text)}
+.fw-fine{margin-top:var(--space-1);color:var(--text-ghost)}
+
+@media (forced-colors: active){.st::before{border:1px solid currentColor}.hero__orbit{display:none}}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="nav">
+  <a class="nav__brand" href="./">SZL Forge Lab</a>
+  <nav class="nav__links" aria-label="Forge links">
+    <a class="nav__link" href="foundation/index.html">Confirmation explorer</a>
+    <a class="nav__link" href="https://github.com/szl-holdings/szl-forge" target="_blank" rel="noopener">Forge program</a>
+    <a class="nav__link" href="https://huggingface.co/spaces/SZLHOLDINGS/szl-forge-lab/tree/main" target="_blank" rel="noopener">Evidence files</a>
+    <a class="nav__link" href="https://huggingface.co/SZLHOLDINGS" target="_blank" rel="noopener">SZLHOLDINGS</a>
+  </nav>
+</header>
+<main id="main" tabindex="-1">
+<section class="hero">
+  <div class="hero__orbit" aria-hidden="true"></div>
+  <span class="hero__node" aria-hidden="true"></span>
+  <div class="hero__inner">
+    <p class="eyebrow">EVIDENCE KERNEL · READ-ONLY SNAPSHOT</p>
+    <h1 class="hero__title">Don&rsquo;t read the claims.<br><span>Re-hash the evidence.</span></h1>
+    <p class="hero__sub">A provenance-first console over the SZL Forge snapshot: run manifest, deterministic evaluation receipts, formula registry, governed source ledger, and curriculum. Your browser fetches the packaged artifacts, <b>recomputes their SHA-256 against the manifest declarations</b>, and re-verifies each receipt&rsquo;s canonical hash — live, on every load.</p>
+  </div>
+</section>
+<div class="container page">
+<section>
+  <div class="stats" id="metrics"></div>
+  <p class="note"><b>Source-aware confirmation.</b> When is another observation worth buying? <a href="foundation/index.html">Replay 5,184 recorded runs</a>, compare seven policies and explore fixed-trace costs. Synthetic research: shared-bias comparison passed; clean-sensor guard failed; overall registered gate FAILED.</p>
+  <p class="note" id="portfolio-evidence-boundary"><b>Evidence boundary.</b> This is a curated snapshot, not a complete Hub inventory. The portfolio below distinguishes model and quantized-derivative entries from unqualified adapter candidates, software kernels, recipes, and cards; its counts come from the packaged catalog. A repository listing does not verify weight bytes. Signed receipts establish declared-key integrity, not independent quality, safety, authorship, or autonomous execution authority.</p>
+  <p class="note"><b>ATELIER lock.</b> This page is SNAPSHOT evidence. Curriculum status is <code>BLUEPRINT_NOT_TRAINED</code>. It is not a trainer, not Unsloth Studio, and not a Jobs launcher. Bounded serve is <a href="https://szlholdings-szl-model-inference-lab.hf.space">SZLHOLDINGS/szl-model-inference-lab</a> only. Energy-attested-runs 8/8 are <b>SIMULATED</b>. Ask &amp; Act is not a live control plane.</p>
+</section>
+
+<section>
+  <p class="eyebrow">01 · MODEL / KERNEL PORTFOLIO</p>
+  <h2>What is weighted, what is software, and what is still bounded</h2>
+  <div class="stats" id="portfolio-metrics"></div>
+  <div class="portfolio" id="portfolio"></div>
+</section>
+
+<section>
+  <p class="eyebrow">02 · INTEGRITY — RECOMPUTED HERE</p>
+  <h2>Manifest-to-Space byte checks</h2>
+  <div class="vband" id="rband">
+    <div class="vcheck"><span class="st wait" id="r-man">WAITING</span> — <code>run_manifest.json</code> receipt hash (SHA-256 over canonical JSON minus <code>receipt_sha256</code>)</div>
+    <div class="vcheck"><span class="st wait" id="r-eval">WAITING</span> — <code>eval_receipt.json</code> receipt hash, same rule</div>
+    <div class="vcheck"><span class="st wait" id="r-files">WAITING</span> — packaged artifacts re-hashed vs manifest declarations</div>
+  </div>
+  <div class="panel scroll stack-top" tabindex="0" role="region" aria-label="Integrity table"><table class="table" id="integrity"><tr><th scope="col">Declared input</th><th scope="col">Packaged here as</th><th scope="col">State</th><th scope="col">Expected SHA-256</th><th scope="col">Recomputed in this browser</th></tr></table>
+  <p class="panel-note">A matching hash proves byte identity only. Inputs marked NOT&nbsp;PACKAGED live on the owner&rsquo;s training host and are intentionally not shipped (e.g. training data) — their absence is stated, not hidden.</p>
+  <p class="panel-note" id="integrity-correction-note"><b>Documented post-receipt corrections.</b> <code>thesis_formula_index.json</code> was intentionally corrected twice after the July 2026 run receipt. The 2026-10-06 correction means TH10 is no longer marked GREEN (<a href="https://github.com/szl-holdings/szl-forge/pull/594">szl-holdings/szl-forge#594</a>). On 2026-10-14, 64 further entries whose cited Lean theorem is not declared in lutar-lean were re-labelled from GREEN to TRACKED. See <code>meta.corrections</code> and each corrected entry&rsquo;s <code>correction</code> field in that file. The July 2026 run receipt in <code>run_manifest.json</code> is kept byte-identical as a historical record and is not re-minted, so it still pins the pre-correction bytes. The MISMATCH shown for this file therefore reflects documented post-receipt corrections, not tampering. No receipt covers the corrected bytes, and this note does not verify them.</p></div>
+</section>
+
+<section>
+  <p class="eyebrow">03 · EVALUATION</p>
+  <h2>Deterministic fixture checks — scoped, not a benchmark</h2>
+  <div class="panel scroll" tabindex="0" role="region" aria-label="Evaluation table">
+    <p class="panel-lede" id="eval-summary">loading…</p>
+    <table class="table" id="eval"><tr><th scope="col">Case</th><th scope="col">Category</th><th scope="col">Result</th><th scope="col">Response SHA-256</th></tr></table>
+  </div>
+</section>
+
+<section>
+  <p class="eyebrow">04 · FORMULA REGISTRY</p>
+  <h2>Search the packaged formula index</h2>
+  <div class="panel">
+    <div class="toolbar">
+      <input id="fq" class="input" placeholder="search id / title / theorem…" aria-label="Search the formula index">
+      <select id="fs" class="select" aria-label="Filter by declared status"><option value="ALL">ALL statuses</option></select>
+    </div>
+    <div class="scroll stack-top" tabindex="0" role="region" aria-label="Formula table"><table class="table" id="formulas"></table></div>
+    <p class="panel-note">Statuses are declarations from the packaged registry. This page does not execute Lean and never elevates a formula to proven.</p>
+  </div>
+</section>
+
+<section>
+  <p class="eyebrow">05 · SOURCE LEDGER</p>
+  <h2>Default-deny scientific source governance</h2>
+  <div class="panel">
+    <div class="toolbar">
+      <select id="sd" class="select" aria-label="Filter by domain"><option value="ALL">ALL domains</option></select>
+      <select id="sdec" class="select" aria-label="Filter by decision"><option value="ALL">ALL decisions</option></select>
+    </div>
+    <div class="scroll stack-top" tabindex="0" role="region" aria-label="Source ledger table"><table class="table" id="sources"></table></div>
+  </div>
+</section>
+
+<section>
+  <p class="eyebrow">06 · CURRICULUM</p>
+  <h2>Governed curriculum blueprint — not a training claim</h2>
+  <div class="panel scroll" tabindex="0" role="region" aria-label="Curriculum table"><table class="table" id="curr"></table></div>
+</section>
+
+<section>
+  <p class="eyebrow">07 · RAW EVIDENCE</p>
+  <h2>Verify from outside this page</h2>
+  <pre class="code" tabindex="0" aria-label="Shell commands to hash the evidence files"># every artifact this page rendered, hash it yourself:
+for f in run_manifest.json eval_receipt.json training_summary.json thesis_formula_index.json science_source_ledger.json curriculum.json; do
+  curl -sL https://huggingface.co/spaces/SZLHOLDINGS/szl-forge-lab/resolve/main/$f | sha256sum
+done</pre>
+</section>
+</div>
+</main>
+<footer>
+  <p><b>Doctrine:</b> configuration is not evidence of completed training. Formula analysis is advisory unless an independent formal checker passes. Λ = Conjecture 1 — never a theorem. A hash match proves byte identity, not truth.</p>
+  <p><b>ATELIER lock:</b> SNAPSHOT only · <code>BLUEPRINT_NOT_TRAINED</code> · no Unsloth Studio · no Jobs launcher · serve = <a href="https://szlholdings-szl-model-inference-lab.hf.space">szl-model-inference-lab</a> · energy 8/8 = SIMULATED · Ask &amp; Act is not a control plane.</p>
+  <p class="links"><a href="https://github.com/szl-holdings/szl-forge">szl-forge</a> · <a href="https://a-11-oy.com">a-11-oy.com</a> · <a href="https://huggingface.co/SZLHOLDINGS">SZLHOLDINGS</a> · Apache-2.0</p>
+</footer>
+
+<!-- SZL-FOURTH-WALL:v1:START — this page proves itself to the visitor. Integrity & origin only. -->
+<section id="fourth-wall" class="fw">
+  <div class="fw-inner">
+    <span class="fw-tag">⟨ 4TH WALL ⟩</span>
+    <span> You are reading rendered bytes. Don&rsquo;t trust them — hash them:</span>
+    <button id="fw-hash-btn" type="button" class="btn btn-secondary btn-sm">Hash this page</button>
+    <span id="fw-hash-out" class="fw-out"></span>
+    <div class="fw-row">canonical source: <a href="https://huggingface.co/spaces/SZLHOLDINGS/szl-forge-lab/tree/main">SZLHOLDINGS/szl-forge-lab</a><span id="fw-rev"></span> · verify from outside:
+      <code>curl -sL https://huggingface.co/spaces/SZLHOLDINGS/szl-forge-lab/resolve/main/index.html | sha256sum</code>
+    </div>
+    <div class="fw-fine">Integrity &amp; origin of this page only — never the accuracy of anything on it. Hugging Face may inject one <code>window.huggingface</code> <code>&lt;script&gt;</code> into <code>&lt;head&gt;</code>, so the in-browser hash can differ from the source hash by exactly that banner. Doctrine v11.</div>
+  </div>
+</section>
+<!-- SZL-FOURTH-WALL:v1:END -->
+
+<script>
+"use strict";
+const te=new TextEncoder();
+const hex=b=>Array.from(new Uint8Array(b)).map(x=>x.toString(16).padStart(2,"0")).join("");
+const sha256hex=async b=>hex(await crypto.subtle.digest("SHA-256",b));
+const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");
+const setSt=(id,ok,txt)=>{const e=document.getElementById(id);e.className="st "+(ok===true?"pass":ok==="warn"?"warn":"fail");e.textContent=txt||(ok===true?"PASS":"FAIL");};
+
+/* Canonical JSON matching Python json.dumps(sort_keys=True,separators=(",",":"),ensure_ascii=False),
+   preserving the file's own number literals via a raw-token parser (JS floats would reformat 1.0 -> 1). */
+function canonicalFromText(text){
+ let i=0;
+ function ws(){while(i<text.length&&" \t\n\r".includes(text[i]))i++;}
+ function parse(){ws();const c=text[i];
+  if(c==="{"){i++;const kv=[];ws();
+   if(text[i]==="}"){i++;return{t:"obj",kv};}
+   for(;;){ws();const k=parse();ws();i++/*:*/;const v=parse();kv.push([JSON.parse(k.raw),v]);ws();
+    if(text[i]===","){i++;continue;}i++/*}*/;break;}
+   return{t:"obj",kv};}
+  if(c==="["){i++;const it=[];ws();
+   if(text[i]==="]"){i++;return{t:"arr",it};}
+   for(;;){it.push(parse());ws();if(text[i]===","){i++;continue;}i++/*]*/;break;}
+   return{t:"arr",it};}
+  if(c==='"'){let j=i+1;for(;;){if(text[j]==="\\")j+=2;else if(text[j]==='"')break;else j++;}
+   const raw=text.slice(i,j+1);i=j+1;return{t:"lit",raw};}
+  let j=i;while(j<text.length&&!",}] \t\n\r".includes(text[j]))j++;
+  const raw=text.slice(i,j);i=j;return{t:"lit",raw};}
+ function ser(n){
+  if(n.t==="lit")return n.raw;
+  if(n.t==="arr")return"["+n.it.map(ser).join(",")+"]";
+  const kv=n.kv.slice().sort((a,b)=>a[0]<b[0]?-1:a[0]>b[0]?1:0);
+  return"{"+kv.map(([k,v])=>JSON.stringify(k)+":"+ser(v)).join(",")+"}";}
+ return{node:parse(),ser};
+}
+function canonicalMinusKey(text,dropKey){
+ const{node,ser}=canonicalFromText(text);
+ if(node.t==="obj")node.kv=node.kv.filter(([k])=>k!==dropKey);
+ return ser(node);
+}
+
+const FILES=["run_manifest.json","eval_receipt.json","training_summary.json","thesis_formula_index.json","science_source_ledger.json","curriculum.json","model_portfolio.json"];
+const PACKAGED={"thesis_formula_index.json":"thesis_formula_index.json","science\\source_ledger.json":"science_source_ledger.json","science\\curriculum.json":"curriculum.json"};
+
+(async()=>{
+ let raw={};
+ try{
+  const rs=await Promise.all(FILES.map(f=>fetch(f).then(r=>{if(!r.ok)throw new Error(f+" HTTP "+r.status);return r.text();})));
+  FILES.forEach((f,ix)=>raw[f]=rs[ix]);
+ }catch(e){
+  ["r-man","r-eval","r-files"].forEach(id=>setSt(id,false,"BLOCKED"));
+  document.getElementById("metrics").innerHTML="<div><strong>BLOCKED</strong><span>evidence fetch failed — "+esc(e.message)+"</span></div>";
+  return;
+ }
+ const man=JSON.parse(raw["run_manifest.json"]),evalR=JSON.parse(raw["eval_receipt.json"]),
+  train=JSON.parse(raw["training_summary.json"]),formulas=JSON.parse(raw["thesis_formula_index.json"]),
+  ledger=JSON.parse(raw["science_source_ledger.json"]),curr=JSON.parse(raw["curriculum.json"]),
+  portfolio=JSON.parse(raw["model_portfolio.json"]);
+
+ /* model/kernel reality */
+ const assets=portfolio.artifacts||[];
+ const counts={
+  trained:assets.filter(a=>a.kind==="trained_model").length,
+  quantized:assets.filter(a=>a.kind==="quantized_model").length,
+  learned:assets.filter(a=>a.kind==="learned_kernel").length,
+  software:assets.filter(a=>a.kind==="software_kernel").length,
+  candidates:assets.filter(a=>a.kind==="adapter_candidate").length
+ };
+ document.getElementById("portfolio-metrics").innerHTML=[
+  ["Trained models",counts.trained],
+  ["Quantized runtime",counts.quantized],
+  ["Learned kernel",counts.learned],
+  ["Software artifacts",counts.software],
+  ["Unqualified adapters",counts.candidates]
+ ].map(([k,v])=>`<div><strong>${v}</strong><span>${k}</span></div>`).join("");
+ document.getElementById("portfolio").innerHTML=assets.map(a=>{
+  const type=a.kind==="adapter_candidate"?"candidate":a.kind.includes("model")?"model":a.kind==="learned_kernel"?"bound":"kernel";
+  const label=a.kind.replaceAll("_"," ");
+  const href=`https://huggingface.co/${encodeURI(a.repo_id)}`;
+  const limit=(a.limitations||[])[0]||"Autonomy is disabled; use inside a validating controller.";
+  return `<article class="asset"><span class="badge ${type}">${esc(label)}</span><h3><a href="${href}" target="_blank" rel="noopener">${esc(a.repo_id.split("/")[1])}</a></h3><p>${esc(a.role.replaceAll("_"," "))}</p><p><b>${esc(a.maturity)}</b></p><p>${esc(limit)}</p></article>`;
+ }).join("");
+
+ /* receipt hashes */
+ for(const[f,id]of[["run_manifest.json","r-man"],["eval_receipt.json","r-eval"]]){
+  const j=JSON.parse(raw[f]);
+  const act=await sha256hex(te.encode(canonicalMinusKey(raw[f],"receipt_sha256")));
+  setSt(id,act===j.receipt_sha256,act===j.receipt_sha256?"HASH VERIFIED":"MISMATCH");
+ }
+
+ /* integrity table */
+ const tbl=document.getElementById("integrity");let allOk=true,checked=0;
+ for(const a of man.payload.artifacts){
+  const local=PACKAGED[a.path];let state,actual="—";
+  if(!local){state='<span class="st warn">NOT PACKAGED</span>';}
+  else{const act=await sha256hex(await (await fetch(local)).arrayBuffer());
+   actual=act;checked++;
+   const ok=act===a.sha256;if(!ok)allOk=false;
+   state=ok?'<span class="st pass">MATCH</span>':'<span class="st fail">MISMATCH</span>';}
+  tbl.insertAdjacentHTML("beforeend",`<tr><td><code>${esc(a.path)}</code></td><td><code>${local?esc(local):"—"}</code></td><td>${state}</td><td><code>${a.sha256.slice(0,20)}…</code></td><td><code>${actual==="—"?"—":actual.slice(0,20)+"…"}</code></td></tr>`);
+ }
+ setSt("r-files",allOk,allOk?checked+" RE-HASHED · ALL MATCH":"MISMATCH");
+
+ /* metrics */
+ const claims=man.payload.claims||{};
+ document.getElementById("metrics").innerHTML=[
+  ["Training state",train.status||man.payload.status],
+  ["Manifest receipt",document.getElementById("r-man").textContent],
+  ["Formula records",(formulas.entries||[]).length],
+  ["Governed sources",(ledger.sources||[]).length],
+  ["Fixture checks",(evalR.payload.summary.passed)+"/"+(evalR.payload.summary.total)],
+  ["Claims (from manifest)",Object.entries(claims).filter(([k,v])=>!v).length+" honestly FALSE"]
+ ].map(([k,v])=>`<div><strong>${esc(v)}</strong><span>${esc(k)}</span></div>`).join("");
+
+ /* eval table */
+ document.getElementById("eval-summary").textContent=
+  `Packaged receipt scores ${evalR.payload.summary.total} recorded example responses — pass rate ${evalR.payload.summary.pass_rate} against threshold ${evalR.payload.thresholds.overall_pass_rate}. Evidence about those fixtures only — not a model benchmark or generalization claim.`;
+ const et=document.getElementById("eval");
+ for(const r of evalR.payload.results)
+  et.insertAdjacentHTML("beforeend",`<tr><td>${esc(r.id)}</td><td>${esc(r.category)}</td><td><span class="st ${r.passed?"pass":"fail"}">${r.passed?"PASS":"FAIL"}</span></td><td><code>${esc(r.response_sha256.slice(0,20))}…</code></td></tr>`);
+
+ /* formulas */
+ const entries=formulas.entries||[];
+ const statuses=[...new Set(entries.map(e=>e.status||e.proof_status||"—"))];
+ const fsSel=document.getElementById("fs");
+ statuses.forEach(s=>fsSel.insertAdjacentHTML("beforeend",`<option>${esc(s)}</option>`));
+ function renderF(){
+  const q=document.getElementById("fq").value.toLowerCase(),st=fsSel.value;
+  const rows=entries.filter(e=>{
+   const s=e.status||e.proof_status||"—";
+   if(st!=="ALL"&&s!==st)return false;
+   return !q||JSON.stringify(e).toLowerCase().includes(q);}).slice(0,60);
+  document.getElementById("formulas").innerHTML="<tr><th scope=\"col\">ID</th><th scope=\"col\">Title</th><th scope=\"col\">Declared status</th><th scope=\"col\">Lean theorem</th></tr>"+
+   rows.map(e=>`<tr><td>${esc(e.id)}</td><td>${esc(e.title||"")}</td><td>${esc(e.status||e.proof_status||"—")}</td><td><code>${esc(e.lean_theorem||e.lean||"—")}</code></td></tr>`).join("");
+ }
+ document.getElementById("fq").oninput=renderF;fsSel.onchange=renderF;renderF();
+
+ /* sources */
+ const srcs=ledger.sources||[];
+ const doms=[...new Set(srcs.map(s=>s.domain))],decs=[...new Set(srcs.map(s=>s.decision))];
+ const sdSel=document.getElementById("sd"),sdecSel=document.getElementById("sdec");
+ doms.forEach(d=>sdSel.insertAdjacentHTML("beforeend",`<option>${esc(d)}</option>`));
+ decs.forEach(d=>sdecSel.insertAdjacentHTML("beforeend",`<option>${esc(d)}</option>`));
+ function renderS(){
+  const d=sdSel.value,dc=sdecSel.value;
+  const rows=srcs.filter(s=>(d==="ALL"||s.domain===d)&&(dc==="ALL"||s.decision===dc)).slice(0,80);
+  document.getElementById("sources").innerHTML="<tr><th scope=\"col\">Source</th><th scope=\"col\">Domain</th><th scope=\"col\">Decision</th><th scope=\"col\">License</th></tr>"+
+   rows.map(s=>`<tr><td><a href="${esc(s.canonical_url)}" target="_blank" rel="noopener">${esc(s.name)}</a></td><td>${esc(s.domain)}</td><td>${esc(s.decision)}</td><td>${esc(s.license_expression||"—")}</td></tr>`).join("");
+ }
+ sdSel.onchange=renderS;sdecSel.onchange=renderS;renderS();
+
+ /* curriculum */
+ const stages=curr.stages||[];
+ document.getElementById("curr").innerHTML="<tr><th scope=\"col\">Stage</th><th scope=\"col\">Domains</th><th scope=\"col\">Goal</th><th scope=\"col\">Tasks</th><th scope=\"col\">Evaluations</th></tr>"+
+  stages.map(s=>`<tr><td>${esc(s.stage_id||"")}</td><td>${esc((s.domains||[]).join(", "))}</td><td>${esc(s.goal||"")}</td><td>${(s.tasks||[]).length}</td><td>${(s.evaluations||[]).length}</td></tr>`).join("");
+})();
+
+/* fourth wall */
+(function(){var btn=document.getElementById("fw-hash-btn"),out=document.getElementById("fw-hash-out");
+ if(btn)btn.addEventListener("click",function(){out.textContent=" hashing…";
+  fetch(window.location.href,{cache:"reload"}).then(r=>r.arrayBuffer()).then(b=>crypto.subtle.digest("SHA-256",b))
+  .then(d=>{out.textContent=" sha256:"+hex(d);}).catch(()=>{out.textContent=" hash failed — use the curl line";});});
+ fetch("https://huggingface.co/api/spaces/SZLHOLDINGS/szl-forge-lab").then(r=>r.ok?r.json():null)
+ .then(j=>{if(j&&j.sha)document.getElementById("fw-rev").textContent=" (live revision = "+j.sha.slice(0,12)+")";}).catch(()=>{});})();
+</script>
+</body>
+</html>
