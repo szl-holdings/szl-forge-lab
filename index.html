@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-szl-holo-space-v2="szl-forge-lab">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -103,6 +103,7 @@ footer .links a{display:inline-flex;align-items:center;min-block-size:var(--targ
 
 @media (forced-colors: active){.st::before{border:1px solid currentColor}.hero__orbit{display:none}}
 </style>
+  <link rel="stylesheet" href="./szl-holo-v2.css" data-szl-holo-space-asset="style-v2" />
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -388,5 +389,6 @@ const PACKAGED={"thesis_formula_index.json":"thesis_formula_index.json","science
  fetch("https://huggingface.co/api/spaces/SZLHOLDINGS/szl-forge-lab").then(r=>r.ok?r.json():null)
  .then(j=>{if(j&&j.sha)document.getElementById("fw-rev").textContent=" (live revision = "+j.sha.slice(0,12)+")";}).catch(()=>{});})();
 </script>
+  <script src="./szl-holo-v2.js" defer data-szl-holo-space-asset="script-v2"></script>
 </body>
 </html>
