@@ -1,0 +1,7 @@
+title = "szl-forge-lab gitleaks config"
+
+[allowlist]
+description = "szl/SOURCE.json is a generated asset manifest whose values are SHA-256 content hashes, not credentials"
+paths = [
+  '''szl/SOURCE\.json''',
+]
