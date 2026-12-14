@@ -1,0 +1,3 @@
+# Legacy read-only runtime tests only; not the Docker runtime.
+fastapi==0.115.14
+httpx==0.27.2
