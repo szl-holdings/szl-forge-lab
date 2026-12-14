@@ -83,7 +83,8 @@ class StaticForgeContractTests(unittest.TestCase):
 
     def test_space_is_an_explicit_static_evidence_console(self) -> None:
         readme = (ROOT / "README.md").read_text(encoding="utf-8")
-        self.assertIn("sdk: static\n", readme)
+        self.assertIn("sdk: docker\n", readme)
+        self.assertIn("app_port: 7860\n", readme)
         self.assertIn("app_file: index.html\n", readme)
 
     def test_mobile_console_loads_every_packaged_evidence_file(self) -> None:
@@ -151,7 +152,14 @@ class StaticForgeContractTests(unittest.TestCase):
         self.assertEqual(3, kinds.count("trained_model"))
         self.assertEqual(1, kinds.count("quantized_model"))
         self.assertEqual(0, kinds.count("learned_kernel"))
-        self.assertEqual(12, kinds.count("software_kernel"))
+        self.assertEqual(11, kinds.count("software_kernel"))
+        self.assertEqual(1, kinds.count("adapter_candidate"))
+        candidates = [item for item in portfolio["artifacts"] if item["kind"] == "adapter_candidate"]
+        candidate = candidates[0]
+        self.assertEqual("SZLHOLDINGS/a11oy-v19-substrate", candidate["repo_id"])
+        self.assertEqual("UNQUALIFIED", candidate["maturity"])
+        self.assertIs(candidate["publication_eligible"], False)
+        self.assertIsNone(candidate["github_source"])
         self.assertTrue(
             all(item["autonomy_eligible"] is False for item in portfolio["artifacts"])
         )

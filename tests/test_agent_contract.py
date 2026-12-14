@@ -24,7 +24,8 @@ class StaticAgentContractTests(unittest.TestCase):
 
     def test_contract_covers_the_entrypoint_and_every_initial_evidence_fetch(self):
         readme = (ROOT / "README.md").read_text(encoding="utf-8")
-        self.assertRegex(readme, r"(?m)^sdk: static$")
+        self.assertRegex(readme, r"(?m)^sdk: docker$")
+        self.assertRegex(readme, r"(?m)^app_port: 7860$")
         entry = re.search(r"(?m)^app_file: (\S+)$", readme)
         self.assertIsNotNone(entry)
         index = (ROOT / entry.group(1)).read_text(encoding="utf-8")

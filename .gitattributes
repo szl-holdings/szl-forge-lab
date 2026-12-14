@@ -1,0 +1,4 @@
+# Preserve the exact canonical LF bytes pinned by szl/SOURCE.json.
+szl/logos/szl_favicon.svg text eol=lf
+szl/szl-console.css text eol=lf
+szl/szl-design-system.css text eol=lf
