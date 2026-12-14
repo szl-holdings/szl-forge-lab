@@ -1,6 +1,6 @@
 # szl-forge-lab (GitHub backing repo: WIRED)
 
-Operational GitHub-side source mirror of the Hugging Face Space [SZLHOLDINGS/szl-forge-lab](https://huggingface.co/spaces/SZLHOLDINGS/szl-forge-lab), wired by the estate wiring lap on 2026-12-08. This repo carries the Space frontend, backend and Dockerfile so the app builds and runs from GitHub, aligned with the live Space.
+Operational GitHub-side source mirror of the Hugging Face Space [SZLHOLDINGS/szl-forge-lab](https://huggingface.co/spaces/SZLHOLDINGS/szl-forge-lab), wired by the estate wiring lap on 2026-12-08. This repository carries a partial source snapshot of the static evidence console and legacy Python sources. It does not yet contain the complete Docker build context or all foundation artifacts; a deployable GitHub-to-Hub release has not been verified.
 
 ## Scope and data boundary
 
@@ -8,9 +8,8 @@ This repository is an operational GitHub-side source mirror of the SZL Forge Lab
 
 ## Run it
 
-- ```bash
-docker build -t szl-forge-lab . && docker run -p 7860:7860 szl-forge-lab
-```
+- Local source validation: `python -B -m unittest discover -s tests -v`.
+- Container build: HOLD. The live Space uses the Docker SDK on port 7860, but its Dockerfile, nginx configuration and omitted foundation assets must be reconciled before a reproducible source-side build can be claimed.
 - Live instance: https://huggingface.co/spaces/SZLHOLDINGS/szl-forge-lab
 
 ## Alignment facts
